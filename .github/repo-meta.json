@@ -1,0 +1,27 @@
+{
+  "description": "Market Research Analyst Agent: AI market research agent, an AI agent skill for Claude, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot. It answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output. Free under Apache-2.0.",
+  "homepage": "https://github.com/bhaweshtibrewal/xtarvrse-skills",
+  "topics": [
+    "market-research",
+    "research",
+    "fact-checking",
+    "deep-research",
+    "market-analysis",
+    "citations",
+    "research-brief",
+    "competitive-intelligence",
+    "due-diligence",
+    "agent-skills",
+    "claude-skills",
+    "claude-code-skill",
+    "agents-md",
+    "codex-skills",
+    "chatgpt-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "copilot-skills",
+    "ai-agent-skills",
+    "xtarvrse"
+  ],
+  "social_preview": "assets/social-preview.png"
+}

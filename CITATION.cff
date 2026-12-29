@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "Market Research Analyst Agent"
+abstract: "Market Research Analyst Agent: AI market research agent. It answers research briefs with quoted, dated and strength-labelled facts, fact-checks claims and audits AI deep-research output before use. Works in Claude Code and any agent that reads AGENTS.md. Free and open source under Apache-2.0."
+authors:
+  - given-names: "Bhawesh"
+    family-names: "Tibrewal"
+repository-code: "https://github.com/bhaweshtibrewal/market-research-analyst-agent"
+url: "https://github.com/bhaweshtibrewal/xtarvrse-skills"
+license: Apache-2.0
+version: "0.1.0"
+date-released: 2026-12-30
+keywords:
+  - "AI market research agent"
+  - "fact-checking"
+  - "deep research audit"
+  - "sourced research brief"
+  - "market analysis"
+  - "dated sources"
+  - "Claude Code skill for research"
+  - "AI agent skill"
+  - "Agent Skills format"
+  - "Claude skill"
+  - "Claude Code skill"
+  - "ChatGPT skill"
+  - "Gemini skill"
+  - "Codex skill"
+  - "AGENTS.md"

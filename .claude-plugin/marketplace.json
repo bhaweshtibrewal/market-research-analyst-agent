@@ -1,0 +1,14 @@
+{
+  "name": "market-research-analyst-agent",
+  "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register. Tears down a competitor from its public pages only (pricing unit, positioning, build hints, search readiness) inside a written scope line. Sizes markets bottom-up from sourced counts and prices, compares demand across candidate segments in one table and checks quotes against their pages with a script. Use before any number goes public or for a competitor teardown.",
+  "owner": {
+    "name": "Bhawesh Tibrewal"
+  },
+  "plugins": [
+    {
+      "name": "market-research-analyst-agent",
+      "source": "./",
+      "description": "Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register. Tears down a competitor from its public pages only (pricing unit, positioning, build hints, search readiness) inside a written scope line. Sizes markets bottom-up from sourced counts and prices, compares demand across candidate segments in one table and checks quotes against their pages with a script. Use before any number goes public or for a competitor teardown."
+    }
+  ]
+}
