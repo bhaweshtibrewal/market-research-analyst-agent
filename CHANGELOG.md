@@ -16,7 +16,7 @@ All notable changes to Market research analyst are listed here. Versions follow 
 
 ## Unreleased
 
-- Corrected the worked example's sizing table: the mid of the 25 to 60 monthly price range is 42.50, so 510 a year (not 480), and the share rows follow from it.
+- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
 
 ## v0.1.0
 
