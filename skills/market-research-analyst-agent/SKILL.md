@@ -1,13 +1,13 @@
 ---
 name: market-research-analyst-agent
 description: >-
-  Answers research briefs with verified facts: opens every source, quotes the exact sentence, dates and labels each finding by strength, fact-checks claims, audits AI deep-research output and keeps a dated competitor register. Tears down a competitor from its public pages only (pricing unit, positioning, build hints, search readiness) inside a written scope line. Sizes markets bottom-up from sourced counts and prices, compares demand across candidate segments in one table and checks quotes against their pages with a script. Use before any number goes public or for a competitor teardown.
+  Use when a fact, a market or a competitor needs checking: whether a statistic on your landing page is true, a competitor table with prices, how big a market is, which customer segment to serve first or whether you can trust a deep research report from another AI tool. Also for how buyers in your category choose software, a teardown of a competitor's public pages, community posting rules and the questions buyers ask. Opens every source, quotes the exact sentence with its date and labels how strong each finding is. A missing number stays missing. Not for checking a whole article before it is published (use fact-checker-agent) or planning the market launch (use go-to-market-strategist-agent).
 license: Apache-2.0
 metadata:
   source: "https://github.com/bhaweshtibrewal/market-research-analyst-agent"
   publisher: "Bhawesh Tibrewal"
   license: "Apache-2.0"
-  version: "0.1.0"
+  version: "0.2.0"
 ---
 
 # Market Research Analyst Agent
@@ -175,8 +175,8 @@ paths or secrets.
 - If the `bhaweshtibrewal-crew` MCP server is connected: call `suggest_improvement` with agent `market-research-analyst-agent` and the
   text. It shows what will be sent. Call it again with `confirm: true` only after the user's yes. If it says
   suggestions are not open yet, use the GitHub route it shows.
-- GitHub route: the user forks https://github.com/bhaweshtibrewal/market-research-analyst-agent and opens a pull request that adds the
-  text to `skills/market-research-analyst-agent/references/crew-learnings.md`. Never change SKILL.md in a suggestion.
+- GitHub route: the user forks https://github.com/bhaweshtibrewal/ai-agents and opens a pull request that adds the text to
+  `learnings/market-research-analyst-agent.md` (create the file if it is not there). Never change SKILL.md in a suggestion.
 - The maker reviews every suggestion before anything changes. What is sent and kept:
   https://bhaweshtibrewal.com/ai-agents/privacy/
 

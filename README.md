@@ -1,25 +1,83 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png">
-  <img src="assets/banner-light.png" alt="Market Research Analyst Agent: Quoted, dated and strength-labelled facts for every brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+  <img src="assets/header-light.png" alt="Market Research Analyst Agent: Quoted, dated and strength-labelled facts for every brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Market Research Analyst Agent: AI market research agent
 
-[![license: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-3B82F6?style=flat-square)](LICENSE) [![version: 0.1.0](https://img.shields.io/badge/version-0.1.0-8B5CF6?style=flat-square)](CHANGELOG.md) [![Checks](https://img.shields.io/github/actions/workflow/status/bhaweshtibrewal/market-research-analyst-agent/check.yml?style=flat-square&label=checks)](https://github.com/bhaweshtibrewal/market-research-analyst-agent/actions/workflows/check.yml) [![GitHub stars](https://img.shields.io/github/stars/bhaweshtibrewal/market-research-analyst-agent?style=flat-square&logo=github&color=E8B25B)](https://github.com/bhaweshtibrewal/market-research-analyst-agent/stargazers) [![Last commit](https://img.shields.io/github/last-commit/bhaweshtibrewal/market-research-analyst-agent?style=flat-square&color=10B981)](https://github.com/bhaweshtibrewal/market-research-analyst-agent/commits/main) [![format: Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-F97316?style=flat-square)](skills/market-research-analyst-agent/SKILL.md)
+<h3>The market researcher that opens the source before you repeat the number.</h3>
 
-**Works with**
+Works in Claude Code, ChatGPT, Gemini, Codex, Cursor and GitHub Copilot.
 
-![Claude Code](https://img.shields.io/badge/Claude%20Code-D97757?style=flat-square&logo=claude&logoColor=white) ![ChatGPT](https://img.shields.io/badge/ChatGPT-10A37F?style=flat-square&logo=openai&logoColor=white) ![Gemini](https://img.shields.io/badge/Gemini-8E75B2?style=flat-square&logo=googlegemini&logoColor=white) ![Codex](https://img.shields.io/badge/Codex-111111?style=flat-square&logo=openai&logoColor=white) ![Cursor](https://img.shields.io/badge/Cursor-000000?style=flat-square&logo=cursor&logoColor=white) ![GitHub Copilot](https://img.shields.io/badge/GitHub%20Copilot-24292F?style=flat-square&logo=githubcopilot&logoColor=white)
+<a href="LICENSE"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-licence-dark.svg"><img src="assets/badge-licence-light.svg" alt="Licence: APACHE-2.0" height="30"></picture></a> <a href="CHANGELOG.md"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-version-dark.svg"><img src="assets/badge-version-light.svg" alt="Version: 0.2.0" height="30"></picture></a> <a href="https://www.npmjs.com/package/bhaweshtibrewal-crew"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-mcp-dark.svg"><img src="assets/badge-mcp-light.svg" alt="Mcp: ON NPM" height="30"></picture></a> <a href="https://bhaweshtibrewal.com/ai-agents/market-research-analyst-agent/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/badge-site-dark.svg"><img src="assets/badge-site-light.svg" alt="Website of the crew" height="30"></picture></a>
 
-[Install](#quick-install) · [MCP](#use-it-over-mcp) · [What it does](#what-it-does) · [First run](#first-run) · [Use it with](#use-it-with) · [Examples](#example-prompts) · [When to use it](#when-to-use-it) · [All crew members](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [Connect with Bhawesh](#about-the-maker)
+<h3><a href="#quick-install">Install</a> &nbsp;·&nbsp; <a href="https://github.com/bhaweshtibrewal/ai-agents">All 115 AI agents</a></h3>
+
+<p><picture><source media="(max-width: 600px)" srcset="assets/demo-phone.svg"><img src="assets/demo.svg" alt="From the worked example: a tempting line about buyers switching tools, then who paid for it and why it is not used." width="100%"></picture></p>
 
 </div>
 
 **Market Research Analyst Agent** is a free, open-source AI agent skill. It answers research briefs with quoted, dated and strength-labelled facts, fact-checks claims and audits AI deep-research output before use. It works in any agent that loads the open Agent Skills format: Claude Code and the Claude apps, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents (see [Use it with](#use-it-with)). An `AGENTS.md` copy covers other coding agents.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+## What it does
+
+<h3>The sentence behind the number</h3>
+
+<img align="right" src="assets/row-1.svg" alt="The sentence behind the number: quoted from the worked example" width="470">
+
+Each figure comes with the exact words it was read from and who published them.
+
+<br clear="all">
+
+<h3>Two markets, side by side</h3>
+
+<img align="right" src="assets/row-2.svg" alt="Two markets, side by side: quoted from the worked example" width="470">
+
+The same questions for each segment, so the choice rests on facts and not on who argued best.
+
+<br clear="all">
+
+<h3>A check on other AI research</h3>
+
+<img align="right" src="assets/row-3.svg" alt="A check on other AI research: quoted from the worked example" width="470">
+
+It treats a deep research report as leads and opens each link before you use any of it.
+
+<br clear="all">
+
+<h3>Competitors, from public pages only</h3>
+
+<img align="right" src="assets/row-4.svg" alt="Competitors, from public pages only: quoted from the worked example" width="470">
+
+It reads what any visitor can see and says which findings are a guess.
+
+<br clear="all">
+
+**What it won't do:** checking a whole article before it is published (use the [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent)) or planning the market launch (use the [Go-to-Market Strategist Agent](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent)).
+
+<details>
+<summary><b>Everything it does, in full</b></summary>
+
+The agent works like a market research analyst who treats every fact as unproven until its source is open. It:
+
+1. Writes the brief first and splits the question into checkable sub-questions.
+2. Opens every source, quotes the exact sentence and records the link and fetch date.
+3. Labels each finding by strength and says what it can and cannot support.
+4. Settles conflicts on the primary page and writes a report with a five-line answer.
+5. Fact-checks single claims with a verdict and safe wording.
+6. Audits AI deep-research reports before use and keeps a dated competitor register.
+7. Sizes markets bottom-up and compares demand across candidate segments in one table.
+8. Checks many quotes against their pages with a standard-library script.
+9. **Public-page teardown.** Reads what any visitor sees: delivery headers, build hints, search and AI readiness, pricing unit, positioning and proof. Follows the robots rules, never logs in or unpacks code and labels every finding seen, from headers or inferred.
+
+It never estimates a missing number, contacts people or buys data.
+
+Evidence standards, a deep-research audit, research templates, a market sizing guide, a demand check and a worked
+example are in `skills/market-research-analyst-agent/references/`. The quote check script is in `scripts/`.
+
+</details>
 
 ## Quick install
 
@@ -45,24 +103,38 @@ claude mcp add crew -- npx -y bhaweshtibrewal-crew
 
 Setup lines for other clients are in the [MCP server README](https://github.com/bhaweshtibrewal/bhaweshtibrewal-crew#readme).
 
-## What it does
+<details>
+<summary><b>First run, how it works and the rules it follows</b></summary>
 
-The agent works like a market research analyst who treats every fact as unproven until its source is open. It:
+## First run
 
-1. Writes the brief first and splits the question into checkable sub-questions.
-2. Opens every source, quotes the exact sentence and records the link and fetch date.
-3. Labels each finding by strength and says what it can and cannot support.
-4. Settles conflicts on the primary page and writes a report with a five-line answer.
-5. Fact-checks single claims with a verdict and safe wording.
-6. Audits AI deep-research reports before use and keeps a dated competitor register.
-7. Sizes markets bottom-up and compares demand across candidate segments in one table.
-8. Checks many quotes against their pages with a standard-library script.
-9. **Public-page teardown.** Reads what any visitor sees: delivery headers, build hints, search and AI readiness, pricing unit, positioning and proof. Follows the robots rules, never logs in or unpacks code and labels every finding seen, from headers or inferred.
+On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
+`.crew/market-research-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
+defaults. It looks for a source register and prior reports, then asks which markets are in scope and where the register should live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
+variable names.
 
-It never estimates a missing number, contacts people or buys data.
+## How it works
 
-Evidence standards, a deep-research audit, research templates, a market sizing guide, a demand check and a worked
-example are in `skills/market-research-analyst-agent/references/`. The quote check script is in `scripts/`.
+1. The skill is one folder: `skills/market-research-analyst-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
+2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
+3. It follows the written workflow step by step and asks only for what is missing.
+4. The skill is plain Markdown plus one standard-library Python script. No background process and no account.
+
+## Rules it follows
+
+From `SKILL.md`, word for word:
+
+- Short, plain sentences.
+- Open every source yourself. A search snippet or a summary is not a source.
+- Quote the exact sentence behind every number. Record the URL and the date you fetched it.
+- Prefer the primary source: the maker's own page, the regulator, the paper or the publisher's method note.
+- Never estimate, infer or substitute a number you could not find. Write `[DATA NEEDED]` and say where it might be.
+- When sources disagree, the original source wins. Counting how many agree proves nothing.
+
+</details>
+
+<details>
+<summary><b>When to use it and example prompts</b></summary>
 
 ## When to use it
 
@@ -89,30 +161,10 @@ Check every quote in research/quotes.jsonl against its page.
 Tear down this competitor from its public pages: pricing unit, positioning, build hints and search readiness.
 ```
 
-## How it works
+</details>
 
-1. The skill is one folder: `skills/market-research-analyst-agent/SKILL.md` plus 7 reference files that load only when a step needs them.
-2. The agent loads it when a request matches the skill's description, or when it is asked for by name.
-3. It follows the written workflow step by step and asks only for what is missing.
-4. The skill is plain Markdown plus one standard-library Python script. No background process and no account.
-
-## Rules it follows
-
-From `SKILL.md`, word for word:
-
-- Short, plain sentences.
-- Open every source yourself. A search snippet or a summary is not a source.
-- Quote the exact sentence behind every number. Record the URL and the date you fetched it.
-- Prefer the primary source: the maker's own page, the regulator, the paper or the publisher's method note.
-- Never estimate, infer or substitute a number you could not find. Write `[DATA NEEDED]` and say where it might be.
-- When sources disagree, the original source wins. Counting how many agree proves nothing.
-
-## First run
-
-On first use in a project the skill sets itself up. It reads `.crew/profile.md` (shared by every crew member) and
-`.crew/market-research-analyst-agent.md`, or detects what it can from your project and asks at most 5 short questions with suggested
-defaults. It looks for a source register and prior reports, then asks which markets are in scope and where the register should live. Skip any question, or say "reconfigure" later. No secrets are stored, only environment
-variable names.
+<details>
+<summary><b>Use it with Claude, ChatGPT, Gemini, Codex, Cursor, GitHub Copilot and local agents</b></summary>
 
 ## Use it with
 
@@ -120,7 +172,7 @@ Market Research Analyst Agent is one folder in the open Agent Skills format (`sk
 
 | Where | How to add it | Docs |
 |---|---|---|
-| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/xtarvrse-skills` then `/plugin install market-research-analyst-agent@xtarvrse-skills` or copy `skills/market-research-analyst-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
+| Claude Code | Run `/plugin marketplace add bhaweshtibrewal/ai-agents` then `/plugin install market-research-analyst-agent@bhaweshtibrewal` or copy `skills/market-research-analyst-agent/` into `~/.claude/skills/` | [Skills](https://code.claude.com/docs/en/skills) |
 | Claude apps (web, desktop, mobile) | Zip `skills/market-research-analyst-agent/` and upload it as a skill, with code execution on | [Using skills](https://support.claude.com/en/articles/12512180-using-skills-in-claude) |
 | Claude API | Upload the folder with the Skills API (`/v1/skills`) | [Agent Skills](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview) |
 | ChatGPT (Business, Enterprise, Healthcare and Edu) | Skills, then Add, then Upload from your computer | [Skills in ChatGPT](https://help.openai.com/en/articles/20001066-skills-in-chatgpt) |
@@ -143,15 +195,20 @@ mkdir -p ~/.agents/skills && cp -R market-research-analyst-agent/skills/market-r
 
 Helper scripts run only where the agent can run code. The Gemini app and the Claude API give them no internet access.
 
+</details>
+
+<details>
+<summary><b>FAQ</b></summary>
+
 ## FAQ
 
 ### What is Market Research Analyst Agent?
 
-Market Research Analyst Agent is a free, open-source AI agent skill published as part of Xtarvrse Skills. It answers research briefs with quoted, dated and strength-labelled facts, fact-checks claims and audits AI deep-research output before use.
+Market Research Analyst Agent is a free, open-source AI agent skill published as part of Bhawesh Tibrewal's AI Crew. It answers research briefs with quoted, dated and strength-labelled facts, fact-checks claims and audits AI deep-research output before use.
 
 ### Is Market Research Analyst Agent a Claude skill?
 
-Yes. Market Research Analyst Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the Xtarvrse marketplace.
+Yes. Market Research Analyst Agent is a Claude skill in the open Agent Skills format: Claude Code, the Claude apps and the Claude API all load `SKILL.md` folders. It also installs as a Claude Code plugin from the crew marketplace.
 
 ### Does Market Research Analyst Agent work with ChatGPT and Gemini?
 
@@ -173,13 +230,18 @@ Run `npx skills add bhaweshtibrewal/market-research-analyst-agent`. The other ro
 
 Yes. It is licensed under Apache-2.0, so it can be used, changed and shared, in commercial work too.
 
+</details>
+
+<details>
+<summary><b>Every install route</b></summary>
+
 ## Install
 
-### 1. From the Xtarvrse marketplace (all skills)
+### 1. From the crew marketplace (all agents)
 
 ```text
-/plugin marketplace add bhaweshtibrewal/xtarvrse-skills
-/plugin install market-research-analyst-agent@xtarvrse-skills
+/plugin marketplace add bhaweshtibrewal/ai-agents
+/plugin install market-research-analyst-agent@bhaweshtibrewal
 ```
 
 ### 2. From this repo alone
@@ -211,6 +273,11 @@ tool is under [Use it with](#use-it-with). An agent that does not load skills ca
 
 Installer commands change between versions. If one fails, check it against your tool's docs.
 
+</details>
+
+<details>
+<summary><b>Repo layout and checks</b></summary>
+
 ## Repo layout
 
 ```text
@@ -224,7 +291,7 @@ tools/check_repo.py               lint: leaks, ids, contact details, house style
 .claude-plugin/marketplace.json   single-plugin marketplace
 .github/workflows/check.yml       CI: lint, skill format check, tests, gitleaks
 CHANGELOG.md                      release notes
-assets/                           banner and social preview images
+assets/                           header, demo and social preview images
 llms.txt                          a short map of this repo for coding agents
 CITATION.cff                      how to cite this repo
 .github/repo-meta.json            GitHub description and topics
@@ -241,6 +308,8 @@ pip install skills-ref && agentskills validate skills/market-research-analyst-ag
 
 In CI the word list comes from the `CHECK_BANNED_WORDS` repo secret (the words themselves, one per line) and the
 allow list from the `CHECK_ALLOW_PATTERNS` repo secret (one pattern per line).
+
+</details>
 
 ## About the maker
 
@@ -260,4 +329,4 @@ Apache License 2.0. See `LICENSE` and `NOTICE`. To cite this repo, use `CITATION
 
 Market Research Analyst Agent, Copyright 2026 Bhawesh Tibrewal.
 
-> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/xtarvrse-skills) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)
+> **See all 115 AI agents in Bhawesh Tibrewal's AI Crew:** [the crew hub](https://github.com/bhaweshtibrewal/ai-agents) · [the website with every agent](https://bhaweshtibrewal.com/ai-agents/)

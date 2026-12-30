@@ -2,6 +2,12 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.2.0
+
+- New README: what it does is shown first, with every earlier section kept below.
+- The skill description starts with the tasks it is for, so an agent can match a request to it.
+- The crew hub is now https://github.com/bhaweshtibrewal/ai-agents. Install from it with `market-research-analyst-agent@bhaweshtibrewal`.
+
 ## Unreleased
 
 - Corrected the worked example's sizing table: the mid of the 25 to 60 monthly price range is 42.50, so 510 a year (not 480), and the share rows follow from it.
