@@ -2,6 +2,16 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.1
+
+Fixes to `quote_check.py`.
+
+- Fixed: a quote was reported NOT FOUND when the page had a link or bold text right before a comma or full stop.
+- Fixed: part of a word counted as a match, so "the" was found inside "there". Only whole words match now.
+- Fixed: a quote that held only a tag was reported FOUND, and so was text inside an HTML comment.
+- Fixed: a line that is a list crashed the run. It is now a BROKEN row.
+- Fixed: an empty or missing file passed or crashed. Both are now exit 2 with one line.
+
 ## v0.5.0
 
 - The worked example is corrected: what it says now follows from its own numbers and sources.

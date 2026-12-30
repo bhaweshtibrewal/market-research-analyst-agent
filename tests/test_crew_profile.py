@@ -9,7 +9,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SCRIPTS = ROOT / "skills" / "market-research-analyst-agent" / "scripts"
 CASES = {
-    "quote_check.py": (lambda tmp: [_write(tmp, 'quotes.jsonl', '')], (0, 1), "fetch_delay", "--delay", "3", []),
+    "quote_check.py": (lambda tmp: [_write(tmp, 'quotes.jsonl', '{"url": "file://x", "quote": "a b"}\n')], (0, 1), "fetch_delay", "--delay", "3", []),
 }
 END_TO_END = ['quote_check.py']
 

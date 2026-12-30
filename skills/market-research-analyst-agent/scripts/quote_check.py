@@ -4,6 +4,7 @@
 Input: a JSONL file, one object per line: {"url": "https://...", "quote": "exact sentence"}.
 Output: one tab-separated row per input line: verdict, http status, url, first 60 characters of the quote.
 Verdicts follow references/evidence-standards.md: FOUND, NOT FOUND, BLOCKED, BROKEN.
+Only whole words match. Exit 2 when nothing was checked (no file or no lines), 1 with --strict when a row is not FOUND.
 Standard library only. Fetches are paced. Only http and https URLs are fetched.
 """
 import argparse
@@ -20,9 +21,14 @@ BLOCK_CODES = {401, 403, 429, 451}
 SUBS = {chr(c): r for c, r in ((0x2018, "'"), (0x2019, "'"), (0x201C, '"'), (0x201D, '"'), (0x2013, "-"), (0x2014, "-"), (0xA0, " "), (0x202F, " "))}
 
 
+INLINE = "a|abbr|b|cite|code|em|font|i|mark|q|s|small|span|strong|sub|sup|u|wbr"
+
+
 def normalise(text: str) -> str:
-    text = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", text)
-    text = re.sub(r"(?s)<[^>]+>", " ", text)
+    """The text a reader sees. Tags inside a sentence vanish, all other tags become a space."""
+    text = re.sub(r"(?is)<(script|style)\b.*?</\1>|<!--.*?-->", " ", text)
+    text = re.sub(rf"(?is)</?(?:{INLINE})(?:\s[^>]*)?/?>", "", text)
+    text = re.sub(r"(?s)</?[A-Za-z!?][^>]*>", " ", text)
     text = html.unescape(text)
     for a, b in SUBS.items():
         text = text.replace(a, b)
@@ -46,11 +52,20 @@ def fetch(url: str, timeout: float, max_bytes: int, ua: str = UA):
         return resp.status, raw.decode(charset, errors="replace")
 
 
+def has_words(quote: str, body: str) -> bool:
+    """True when the quote is in the text as whole words, so "the" is not found inside "there"."""
+    before = r"(?<!\w)" if re.match(r"\w", quote) else ""
+    after = r"(?!\w)" if re.search(r"\w\Z", quote) else ""
+    return re.search(before + re.escape(quote) + after, body) is not None
+
+
 def check_row(row: dict, fetcher) -> tuple[str, str]:
+    if not isinstance(row, dict):
+        return "BROKEN", "not an object"
     url, quote = row.get("url", ""), row.get("quote", "")
     if not isinstance(url, str) or not url.lower().startswith(("http://", "https://")):
         return "BROKEN", "bad url"
-    if not isinstance(quote, str) or not quote.strip():
+    if not isinstance(quote, str) or not normalise(quote):
         return "BROKEN", "no quote"
     try:
         status, body = fetcher(url)
@@ -61,7 +76,7 @@ def check_row(row: dict, fetcher) -> tuple[str, str]:
         if isinstance(reason, TimeoutError) or "timed out" in str(reason):
             return "BLOCKED", "timeout"
         return "BROKEN", "unreachable"
-    if normalise(quote) in normalise(body):
+    if has_words(normalise(quote), normalise(body)):
         return "FOUND", str(status)
     return "NOT FOUND", str(status)
 
@@ -126,20 +141,30 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     counts = {}
     first = True
-    with open(a.jsonl, encoding="utf-8") as fh:
-        for n, line in enumerate(fh, 1):
-            if not line.strip():
-                continue
-            try:
-                row = json.loads(line)
-            except json.JSONDecodeError:
-                row = {}
-            if not first:
-                time.sleep(a.delay)
-            first = False
-            verdict, status = check_row(row, lambda u: fetch(u, a.timeout, a.max_bytes))
-            counts[verdict] = counts.get(verdict, 0) + 1
-            print(f"{verdict}\t{status}\t{row.get('url', '')}\t{str(row.get('quote', ''))[:60]}")
+    try:
+        with open(a.jsonl, "rb") as fh:
+            raw = fh.read()
+        lines = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig").split("\n")
+    except (OSError, UnicodeError) as e:
+        print(f"quote_check: nothing was checked: {e}", file=sys.stderr)
+        return 2
+    for line in lines:
+        if not line.strip():
+            continue
+        try:
+            row = json.loads(line)
+        except json.JSONDecodeError:
+            row = {}
+        if not first:
+            time.sleep(a.delay)
+        first = False
+        verdict, status = check_row(row, lambda u: fetch(u, a.timeout, a.max_bytes))
+        counts[verdict] = counts.get(verdict, 0) + 1
+        row = row if isinstance(row, dict) else {}
+        print(f"{verdict}\t{status}\t{row.get('url', '')}\t{str(row.get('quote', ''))[:60]}")
+    if not counts:
+        print(f"quote_check: nothing was checked: {a.jsonl} has no lines", file=sys.stderr)
+        return 2
     print("summary: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items())), file=sys.stderr)
     return 1 if a.strict and set(counts) - {"FOUND"} else 0
 
