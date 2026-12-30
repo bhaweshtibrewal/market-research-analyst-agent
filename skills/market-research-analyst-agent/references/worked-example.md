@@ -35,8 +35,8 @@ F4 was then opened in a browser by hand and the sentence confirmed. It stays Wea
 | | Dental | Vet |
 |---|---|---|
 | Buyers in scope | 12,400 | 6,100 |
-| Price per year (from F3, mid) | 480 | 480 |
-| Share at 1 / 3 / 5 percent | 59,520 / 178,560 / 297,600 | 29,280 / 87,840 / 146,400 |
+| Price per year (from F3: mid of 25 to 60 is 42.50 a month) | 510 | 510 |
+| Share at 1 / 3 / 5 percent | 63,240 / 189,720 / 316,200 | 31,110 / 93,330 / 155,550 |
 
 ## Demand check
 
