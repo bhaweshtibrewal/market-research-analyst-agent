@@ -4,7 +4,8 @@ For questions like "which popular projects could help us?". The answer is a shor
 
 1. **Fix the list.** Say where it comes from, the cut-off and the date. Use the code host's own search or export. If a
    ranking site is blocked or refuses automated reading, use another source and say so.
-2. **Drop dead projects.** Remove archived ones and those with no change in the last six months. Keep the count.
+2. **Drop dead projects.** Remove archived ones. Set aside those with no change in the last six months, then keep any that are
+   small and simply finished. Keep both counts.
 3. **Filter by topic** and report how many you dropped without reading. A silent filter hides mistakes.
 4. **Read the name and description** of everything left. Pick a shortlist against the needs in the brief.
 5. **Check each one on the shortlist:** licence at repo and file level, last release, who maintains it, published

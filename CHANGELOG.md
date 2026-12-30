@@ -2,6 +2,10 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## Unreleased
+
+- Added `references/open-source-scan.md`: scanning popular open source projects for ones worth using.
+
 ## v0.2.0
 
 - New README: what it does is shown first, with every earlier section kept below.
@@ -10,7 +14,6 @@ All notable changes to Market research analyst are listed here. Versions follow 
 
 ## Unreleased
 
-- Added `references/open-source-scan.md`: scanning popular open source projects for ones worth using.
 - Corrected the worked example's sizing table: the mid of the 25 to 60 monthly price range is 42.50, so 510 a year (not 480), and the share rows follow from it.
 
 ## v0.1.0
