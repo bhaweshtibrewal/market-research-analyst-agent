@@ -127,6 +127,8 @@ Run this before the first task in a project. On every later run, read the files 
     positioning and proof. Label each finding seen, from headers or inferred. No login, no probing and no code
     unpacking. See `references/public-page-teardown.md`.
     Decision rule: if a step would need a login, a form submit or unpacking a script, stop and note it as not checked.
+12. **Scan open source projects.** For "what tools could we use?", follow `references/open-source-scan.md`: a stated list,
+    a filter you can defend, a checked shortlist and one verdict per project.
 
 ## Outputs
 
@@ -194,6 +196,7 @@ paths or secrets.
 
 ## References
 
+- `references/open-source-scan.md`: scanning popular open source projects for ones worth using.
 - `references/deep-research-audit.md`: Auditing another tool's deep research.
 - `references/demand-check.md`: Demand check across candidates.
 - `references/evidence-standards.md`: Evidence standards.
