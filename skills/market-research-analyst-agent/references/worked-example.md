@@ -49,6 +49,6 @@ F4 was then opened in a browser by hand and the sentence confirmed. It stays Wea
 
 1. Dental has twice the clinics (F1, F2).
 2. Dental has more competitors but also more open questions (demand check).
-3. Prices are similar in both (F3).
+3. Prices overlap: 25 to 60 for dental, 30 to 45 for vet (demand check). The sizing uses one middle price for both.
 4. The switching claim is a weak vendor study and is not used (F4).
 5. Opinion: start with dental. The decision is the founder's.
