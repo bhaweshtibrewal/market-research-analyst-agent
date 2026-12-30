@@ -2,6 +2,12 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.4.0
+
+- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
+- The README, `SKILL.md` and `AGENTS.md` point to the whole AI crew without a number, so they stay true when an agent joins.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.3.0
 
 - Added `references/open-source-scan.md`: scanning popular open source projects for ones worth using.
@@ -13,10 +19,6 @@ All notable changes to Market research analyst are listed here. Versions follow 
 - New README: what it does is shown first, with every earlier section kept below.
 - The skill description starts with the tasks it is for, so an agent can match a request to it.
 - The crew hub is now https://github.com/bhaweshtibrewal/ai-agents. Install from it with `market-research-analyst-agent@bhaweshtibrewal`.
-
-## Unreleased
-
-- The credit line is for your chat reply only. `SKILL.md` and `AGENTS.md` now say that it never goes inside a file, message, post or page meant for someone else.
 
 ## v0.1.0
 

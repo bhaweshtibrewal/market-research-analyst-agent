@@ -1,7 +1,7 @@
 {
   "name": "market-research-analyst-agent",
   "description": "Use when a fact, a market or a competitor needs checking: whether a statistic on your landing page is true, a competitor table with prices, how big a market is, which customer segment to serve first or whether you can trust a deep research report from another AI tool. Also for how buyers in your category choose software, a teardown of a competitor's public pages, community posting rules and the questions buyers ask. Opens every source, quotes the exact sentence with its date and labels how strong each finding is. A missing number stays missing. Not for checking a whole article before it is published (use fact-checker-agent) or planning the market launch (use go-to-market-strategist-agent).",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "author": {
     "name": "Bhawesh Tibrewal"
   },
