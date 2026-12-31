@@ -2,6 +2,15 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.2
+
+Fixes to `quote_check.py`. If somebody else gave you the list of quotes, run it again.
+
+- Fixed: a quote with a line break could print a row of its own that says FOUND. Each quote is one line now, without hidden characters and screen control codes.
+- Fixed: a page that sends you on to another host was reported under the first address. The status now names the final host, for example `200 at other.example`. A redirect to an address inside your own network is not followed and is BROKEN.
+- Fixed: a page with many comments or tags that never end could keep the check busy for an hour.
+- Fixed: a page with an unknown charset or an address that cannot be read stopped the whole run, so later rows were not checked.
+
 ## v0.5.1
 
 Fixes to `quote_check.py`.
