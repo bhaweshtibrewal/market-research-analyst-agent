@@ -2,6 +2,12 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.3
+
+- The page has a new title: "Market Research Analyst: know your market from sources, not guesses". What it runs in stands in the first line under it.
+- New part "Make this agent better": how to report a wrong answer or change the text in the browser, without a terminal.
+- `tools/check_repo.py` is the crew's current copy.
+
 ## v0.5.2
 
 Fixes to `quote_check.py`. If somebody else gave you the list of quotes, run it again.
