@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
-  <img src="assets/header-light.png" alt="Market Research Analyst Agent: Quoted, dated and strength-labelled facts for every brief. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
+  <img src="assets/header-light.png" alt="Market Research Analyst Agent: The market researcher that opens the source before you repeat the number. A free, open-source AI agent by Bhawesh Tibrewal." width="100%">
 </picture>
 
 # Market Research Analyst Agent: AI market research agent
@@ -56,9 +56,6 @@ It reads what any visitor can see and says which findings are a guess.
 <br clear="all">
 
 **What it won't do:** checking a whole article before it is published (use the [Fact Checker Agent](https://github.com/bhaweshtibrewal/fact-checker-agent)) or planning the market launch (use the [Go-to-Market Strategist Agent](https://github.com/bhaweshtibrewal/go-to-market-strategist-agent)).
-
-**What the script does not see:** `quote_check.py` does not run JavaScript and does not read PDF files, so quotes from such pages come back NOT FOUND: open them by hand.
-FOUND means that the words are on the page, not that they mean what your report says. Without `--strict` the exit code is 0 even when quotes are missing.
 
 <details>
 <summary><b>Everything it does, in full</b></summary>
