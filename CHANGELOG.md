@@ -2,6 +2,10 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.6
+
+- Fixed: a saved answer from `.crew/` won over an option that you typed in its short form. Typing the start of an option now counts the same as typing it in full.
+
 ## v0.5.5
 
 Check your NOT FOUND and BROKEN rows again: a quote could stand on the page all the same.
