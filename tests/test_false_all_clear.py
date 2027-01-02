@@ -138,3 +138,83 @@ def test_openings_that_never_end_cost_no_extra_time():
         qc.normalise(piece * (1_000_000 // len(piece)))
     assert time.perf_counter() - start < 30
     assert qc.normalise("a <!-- b <!-- c --> d <SCRIPT x>e</script> f <!-- g") == "a d f <!-- g"
+
+
+def fetched(raw, url="https://a.example/p", most=10_000, **headers):
+    """(status, text, address that was asked for) of the real fetch, with a stand-in for the web."""
+    import email.message
+    m, seen = fresh(), []
+
+    class Answer(io.BytesIO):
+        status = 200
+
+    class Opener:
+        def open(self, req, timeout):
+            seen.append(req.full_url)
+            a = Answer(raw)
+            a.url, a.headers = url, email.message.Message()
+            for k, v in headers.items():
+                a.headers[k.replace("_", "-")] = v
+            return a
+
+    real, m.urllib.request.build_opener = m.urllib.request.build_opener, lambda *a: Opener()
+    try:
+        status, text = m.fetch(url, 10, most)
+        return status, text, seen[0], m
+    finally:
+        m.urllib.request.build_opener = real
+
+
+def judged(quote, raw, **kw):
+    status, text, _, m = fetched(raw, **kw)
+    return m.check_row({"url": "https://a.example/p", "quote": quote}, lambda u: (status, text))
+
+
+def test_a_page_that_was_cut_is_not_called_not_found():
+    page = ("<p>the start</p>" + "x " * 200 + "the end").encode()
+    assert judged("the start", page, most=100)[0] == "FOUND"
+    verdict_, status = judged("the end", page, most=100)
+    assert verdict_ == "BLOCKED" and "only the first 100 bytes" in status, (verdict_, status)
+    assert judged("the end", page, most=len(page)) == ("FOUND", "200") and judged("no", page, most=len(page)) == ("NOT FOUND", "200")
+
+
+def test_a_page_that_names_its_letters_only_inside():
+    page = '<html><head><meta charset="windows-1252"></head><p>Das Büro “lohnt” sich</p>'
+    assert judged("Das Büro “lohnt” sich", page.encode("cp1252"))[0] == "FOUND"
+    old = page.replace('<meta charset="windows-1252">', '<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">')
+    assert judged("Das Büro “lohnt” sich", old.encode("cp1252"))[0] == "FOUND"
+    assert judged("It’s here", "<p>It’s here</p>".encode("cp1252"), Content_Type="text/html; charset=ISO-8859-1")[0] == "FOUND"
+    assert judged("Das Büro", '<meta charset="utf-16"><p>Das Büro</p>'.encode())[0] == "FOUND"
+    assert judged("Das Büro", "<p>Das Büro</p>".encode("utf-16"))[0] == "FOUND"
+
+
+def test_a_compressed_page_is_read_or_named():
+    import gzip
+    import zlib
+    page = b"<p>There we go.</p>"
+    assert judged("There we go.", gzip.compress(page), Content_Encoding="gzip") == ("FOUND", "200")
+    assert judged("There we go.", zlib.compress(page), Content_Encoding="deflate")[0] == "FOUND"
+    for raw, how in ((b"\x0b\x02", "br"), (b"no gzip", "gzip")):
+        verdict_, status = judged("There we go.", raw, Content_Encoding=how)
+        assert verdict_ == "BLOCKED" and "cannot be read" in status, (verdict_, status)
+    assert "only the first 1000 bytes" in judged("There", gzip.compress(b"x " * 5000), most=1000, Content_Encoding="gzip")[1]
+
+
+def test_an_address_with_other_letters_or_a_space():
+    assert fetched(b"x", "https://de.example/wiki/Übermut?q=a b&c=%20")[2] == "https://de.example/wiki/%C3%9Cbermut?q=a%20b&c=%20"
+    for url in ("https://a.example/a%20b/?x=1&y=[2]#t", "https://a.example", "https://a.example/a;b,c/~d(e)'f"):
+        assert fetched(b"x", url)[2] == url, url
+
+
+def test_signs_a_reader_cannot_see_do_not_matter():
+    for page, quote in (("Kosten&shy;stelle", "Kostenstelle"), ("long​word", "longword"), ("a&#8209;b", "a-b"), ("wait…", "wait..."), ("café", "café")):
+        for a, b in ((page, quote), (quote, page)):
+            assert qc.check_row({"url": "https://a.example/p", "quote": b}, lambda u: (200, f"<p>{a}</p>"))[0] == "FOUND", (a, b)
+
+
+def test_a_profile_saved_by_a_windows_editor():
+    with tempfile.TemporaryDirectory() as d:
+        p = pathlib.Path(d, "profile.md")
+        for enc in ("utf-8-sig", "utf-16"):
+            p.write_bytes("fetch_delay: 0\n".encode(enc))
+            assert qc._read_crew_keys(str(p)) == {"fetch_delay": "0"}, enc

@@ -2,6 +2,17 @@
 
 All notable changes to Market research analyst are listed here. Versions follow semantic versioning.
 
+## v0.5.5
+
+Check your NOT FOUND and BROKEN rows again: a quote could stand on the page all the same.
+
+- Fixed: `quote_check.py` reads at most 3 MB of a page. A quote behind that point was NOT FOUND. Such a row is now BLOCKED and says how much was read.
+- Fixed: a page that names its letters only inside the page was read wrongly, so a quote with ü or a curly quote mark was NOT FOUND.
+- Fixed: a page that is sent compressed without being asked was NOT FOUND. It is now unpacked. A kind the script does not know makes the row BLOCKED.
+- Fixed: an address with a letter such as Ü or a space in it was BROKEN.
+- Fixed: a hidden hyphen in a word, a special hyphen and the sign for three dots no longer make a quote NOT FOUND.
+- Fixed: a profile saved by a Windows editor stopped the script with a crash.
+
 ## v0.5.4
 
 - The public text no longer names specific AI tools: it says any AI assistant or agent.

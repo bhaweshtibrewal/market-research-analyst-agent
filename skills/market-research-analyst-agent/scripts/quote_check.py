@@ -20,11 +20,16 @@ import time
 import unicodedata
 import urllib.error
 import urllib.request
-from urllib.parse import urlsplit
+import zlib
+from urllib.parse import quote as percent
+from urllib.parse import urlsplit, urlunsplit
 
 UA = "quote-check/0.1 (research script)"
 BLOCK_CODES = {401, 403, 429, 451}
-SUBS = {chr(c): r for c, r in ((0x2018, "'"), (0x2019, "'"), (0x201C, '"'), (0x201D, '"'), (0x2013, "-"), (0x2014, "-"), (0xA0, " "), (0x202F, " "))}
+SUBS = {chr(c): r for c, r in ((0x2018, "'"), (0x2019, "'"), (0x201C, '"'), (0x201D, '"'), (0x2013, "-"), (0x2014, "-"), (0xA0, " "), (0x202F, " "),
+                               (0x2010, "-"), (0x2011, "-"), (0x2026, "..."), (0xAD, ""), (0x200B, ""), (0x2060, ""), (0xFEFF, ""))}
+# In the status of a page that was not read in full. A quote that is not in such a page is BLOCKED and never NOT FOUND.
+UNREAD = ("only the first", "cannot be read")
 
 
 INLINE = "a|abbr|b|cite|code|em|font|i|mark|q|s|small|span|strong|sub|sup|u|wbr"
@@ -64,7 +69,7 @@ def normalise(text: str) -> str:
     text = without_blocks(text, "script|style")
     text = replace_tags(rf"(?is)</?(?:{INLINE})(?:\s[^>]*)?/?>", "", text)
     text = replace_tags(r"(?s)</?[A-Za-z!?][^>]*>", " ", text)
-    text = html.unescape(text)
+    text = unicodedata.normalize("NFC", html.unescape(text))
     for a, b in SUBS.items():
         text = text.replace(a, b)
     return re.sub(r"\s+", " ", text).strip().casefold()
@@ -88,15 +93,52 @@ class SafeRedirect(urllib.request.HTTPRedirectHandler):
         return super().redirect_request(req, fp, code, msg, headers, newurl)
 
 
+def plain_address(url):
+    """The address with other letters and spaces written as %C3%9C and %20, as a browser does."""
+    if re.fullmatch(r"[!-~]+", url):
+        return url
+    p = urlsplit(url.strip())
+    safe = "%/:=&?~+!$,;'@()*[]|"
+    return urlunsplit((p.scheme, p.netloc, percent(p.path, safe=safe), percent(p.query, safe=safe), ""))
+
+
+def unpack(raw, how, max_bytes):
+    """The bytes of a page that was sent compressed. None when this script cannot read that kind."""
+    if how in ("", "identity"):
+        return raw
+    try:
+        return zlib.decompressobj(47).decompress(raw, max_bytes + 1) if how in ("gzip", "x-gzip", "deflate") else None
+    except zlib.error:
+        return None
+
+
+def letters_of(raw, named):
+    """The charset a browser would use: the mark at the start, then the one the server names, then the one in the page."""
+    if raw[:2] in (b"\xff\xfe", b"\xfe\xff"):
+        return "utf-16"
+    if not named:
+        m = re.search(rb"(?i)<meta\s[^>]{0,200}?charset\s{0,9}=[\s\"']{0,9}([\w-]{1,40})", raw[:4096])
+        named = m.group(1).decode("ascii", "replace") if m else "utf-8"
+        named = "utf-8" if named.lower().startswith("utf-16") else named
+    return "cp1252" if named.lower() in ("iso-8859-1", "latin-1", "latin1", "us-ascii", "ascii") else named
+
+
 def fetch(url: str, timeout: float, max_bytes: int, ua: str = UA):
     """Return (status, text). The status names the final host when it is another one. Raise urllib errors on failure."""
     opener = urllib.request.build_opener(SafeRedirect)
-    req = urllib.request.Request(url, headers={"User-Agent": ua, "Accept": "text/html,text/plain;q=0.9,*/*;q=0.5"})
+    req = urllib.request.Request(plain_address(url), headers={"User-Agent": ua, "Accept": "text/html,text/plain;q=0.9,*/*;q=0.5"})
     with opener.open(req, timeout=timeout) as resp:
-        raw = resp.read(max_bytes + 1)[:max_bytes]
-        charset = resp.headers.get_content_charset() or "utf-8"
+        raw = resp.read(max_bytes + 1)
+        cut = len(raw) > max_bytes
+        how = (resp.headers.get("Content-Encoding") or "").strip().lower()
+        raw = unpack(raw[:max_bytes], how, max_bytes)
         asked, final = ((urlsplit(u).hostname or "").removeprefix("www.") for u in (url, resp.url))
         status = resp.status if asked == final else f"{resp.status} at {final}"
+        if raw is None:
+            return f"{status}, sent as {how}, which cannot be read", ""
+        if cut or len(raw) > max_bytes:
+            status, raw = f"{status}, only the first {max_bytes} bytes were read", raw[:max_bytes]
+        charset = letters_of(raw, resp.headers.get_content_charset())
         try:
             return status, raw.decode(charset, errors="replace")
         except (LookupError, UnicodeError):  # the page names a charset nobody knows
@@ -129,7 +171,14 @@ def check_row(row: dict, fetcher) -> tuple[str, str]:
         return "BROKEN", str(reason) if str(reason).startswith("redirect to") else "unreachable"
     if has_words(normalise(quote), normalise(body)):
         return "FOUND", str(status)
-    return "NOT FOUND", str(status)
+    return "BLOCKED" if any(w in str(status) for w in UNREAD) else "NOT FOUND", str(status)
+
+
+def read_text(path):
+    """The text of a file saved as UTF-8 (with or without a mark) or as UTF-16 with a mark."""
+    with open(path, "rb") as fh:
+        raw = fh.read()
+    return raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig")
 
 
 # Self-setup: project facts from .crew/ (a flag you type wins, then the saved key, then the built-in default).
@@ -142,9 +191,11 @@ def _read_crew_keys(path):
     import re as _re
     keys = {}
     try:
-        with open(path, encoding="utf-8") as fh:
-            text = fh.read()
-    except OSError:
+        text = read_text(path)
+    except FileNotFoundError:
+        return keys
+    except (OSError, UnicodeDecodeError) as e:
+        print(f"note: {path} could not be read, so its answers are not used ({e})", file=sys.stderr)
         return keys
     for line in text.splitlines():
         if line.startswith("## "):
@@ -193,9 +244,7 @@ def main(argv=None) -> int:
     counts = {}
     first = True
     try:
-        with open(a.jsonl, "rb") as fh:
-            raw = fh.read()
-        lines = raw.decode("utf-16" if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig").split("\n")
+        lines = read_text(a.jsonl).split("\n")
     except (OSError, UnicodeError) as e:
         print(f"quote_check: nothing was checked: {e}", file=sys.stderr)
         return 2
